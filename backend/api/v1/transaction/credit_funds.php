@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../../helpers/CertificateManager.php';
 $input = json_decode(file_get_contents("php://input"), true);
 
 error_log("=== SACCUSSALIS credit_funds.php received ===");
-error_log(json_encode($input));
+error_log(json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
 // ============================================================
 // CERTIFICATE-BASED VERIFICATION (REQUIRED)
@@ -527,7 +527,7 @@ try {
         $pdo->rollBack();
     }
     error_log("SACCUSSALIS credit_funds.php ERROR: " . $e->getMessage());
-    error_log("SACCUSSALIS credit_funds.php Input: " . json_encode($input ?? []));
+    error_log("SACCUSSALIS credit_funds.php Input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
     
     http_response_code(400);
     echo json_encode([

@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $input = json_decode(file_get_contents("php://input"), true);
-error_log("Parsed input: " . json_encode($input));
+error_log("Parsed input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
 
 if (!$input) {
     error_log("reservation/create: Invalid JSON input");
