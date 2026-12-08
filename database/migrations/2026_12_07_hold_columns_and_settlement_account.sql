@@ -20,6 +20,9 @@ BEGIN;
 
 ALTER TABLE financial_holds ALTER COLUMN wallet_id DROP NOT NULL;
 ALTER TABLE financial_holds ALTER COLUMN session_id DROP NOT NULL;
+-- A hold for a payment to someone's ID or phone has no other bank yet: the person chooses
+-- where it goes only when they claim it. hold.php records foreign_bank as empty then.
+ALTER TABLE financial_holds ALTER COLUMN foreign_bank DROP NOT NULL;
 
 -- what the hold is on, and who asked for it (hold.php)
 ALTER TABLE financial_holds ADD COLUMN IF NOT EXISTS account_id      BIGINT;
