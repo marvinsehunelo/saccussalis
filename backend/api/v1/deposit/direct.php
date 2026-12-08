@@ -314,7 +314,7 @@ try {
         $pdo->rollBack();
     }
     error_log("SACCUSSALIS DEPOSIT ERROR: " . $e->getMessage());
-    error_log("SACCUSSALIS DEPOSIT Input: " . json_encode($input ?? []));
+    error_log("SACCUSSALIS DEPOSIT Input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
     
     http_response_code(500);
     echo json_encode([

@@ -242,7 +242,7 @@ try {
         $pdo->rollBack();
     }
     error_log("SACCUSSALIS SAT CASHOUT ERROR: " . $e->getMessage());
-    error_log("SACCUSSALIS SAT CASHOUT Input: " . json_encode($input ?? []));
+    error_log("SACCUSSALIS SAT CASHOUT Input: " . json_encode(array_keys((array)($input ?? [])))); // field names only: never a PIN, a key or an account number (P251)
     
     echo json_encode([
         'success' => false,

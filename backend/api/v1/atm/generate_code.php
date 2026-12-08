@@ -20,7 +20,7 @@ function generateSAT(PDO $pdo, array $payload, string $requester, bool $signatur
     try {
         error_log("SACCUSSALIS generate_code.php received from: {$requester}");
         error_log("Verification method: {$verificationMethod}, Verified: " . ($signatureVerified ? 'YES' : 'NO'));
-        error_log("Payload: " . json_encode($payload));
+        error_log("Payload: " . json_encode(array_keys((array)($payload ?? [])))); // field names only: never a PIN, a key or an account number (P251)
         
         $pdo->beginTransaction();
 
